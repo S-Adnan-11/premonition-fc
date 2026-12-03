@@ -1558,6 +1558,10 @@ select {
 .stat dd {
   letter-spacing:-.03em
 }
+.stat dd p {
+  margin-top:10px;
+  line-height:1.55
+}
 .denominators {
   font-size:.875rem
 }
