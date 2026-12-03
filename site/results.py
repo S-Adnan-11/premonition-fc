@@ -12,7 +12,7 @@ from preview import marks_for, validate_score
 
 VERSION = "premonition-fc.result-snapshots.v1"
 REVIEW_VERSION = "premonition-fc.reviewed-results.v1"
-STATUSES = ("scheduled", "postponed", "cancelled", "completed", "unresolved")
+STATUSES = ("scheduled", "postponed", "cancelled", "completed", "unresolved", "suspended")
 CLUB_DOMAINS = {
     "arsenal": ("arsenal.com",), "aston-villa": ("avfc.co.uk",), "bournemouth": ("afcb.co.uk",),
     "brentford": ("brentfordfc.com",), "brighton-hove-albion": ("brightonandhovealbion.com",),

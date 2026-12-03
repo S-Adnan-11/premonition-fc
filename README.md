@@ -1,8 +1,40 @@
-# Premonition-FC
+# Premonition
 
-Premonition-FC compares Premier League result probabilities from a league-frequency reference, two Poisson goal regressions, and a Random Forest classifier. It runs locally and saves forecasts, scored results, metrics, and plots to an explicitly chosen directory.
+Premonition is an AI-powered football match outcome predictor. Its static website shows saved home/draw/away probabilities, ranked exact scores and separately reviewed results. Original forecasts remain available before, during and after a match. Page views run no model and make no provider request.
+
+The Python research tools also compare league-frequency, Poisson and Random Forest models. They run locally and save forecasts, scored results, metrics and plots to an explicitly chosen directory.
 
 The historical dataset covers 2020/21 through 2025/26. Four expanding season folds validate 2021/22–2024/25. The 2025/26 season is held out from model selection and final fitting. Historical replays use simulated issue dates; they are separate from a real pre-kickoff forecast record.
+
+That historical evaluation has since been seen. It is not a new untouched holdout. The frozen team-strength and form Poisson models have separate prospective protocols; descriptive website marks do not settle either study or unlock an interim comparison.
+
+## Website and local operations
+
+Run the source tools below from this checkout with the locked interpreter. [The site guide](site/README.md) documents replay, archive, fictional preview, genuine issuance and the complete product builder. Product builds add match/slate permalinks, team and status filters, the archive, descriptive record and method pages. Core predictions and native disclosures work without JavaScript.
+
+```powershell
+& $python -B .\site\build.py --product D:\football-inputs\publication\product.json --product-sha256 <reviewed-config-sha256> --output D:\football-review\site
+```
+
+Each source, original export, factual history and logo register is independently pinned. Supply self-hosted club and competition artwork with identity, season, safety and use records. Public builds reject private-review artwork. An explicit `--asset-use private-review` supports local design inspection without clearing publication rights.
+
+[The operator CLI](premonition_operator/README.md) wraps the unchanged native v1/v2 commands with status, scoped planning, durable attempt accounting, resume and bounded scheduling. Authority is supplied separately from a plan. The default has no allowance or enabled scheduler.
+
+```powershell
+& $python -B -m premonition_operator --workspace D:\football-operations status --html D:\football-review\operator-status.html
+```
+
+[The release tools](premonition_release/README.md) verify an exact static inventory, links, privacy, restrictive headers and the compressed byte budget. They package into a fresh directory, serve a loopback preview, select a local version atomically and back up/restore SQLite and pinned build inputs. Operator pages and private inputs never belong in the static package. Packaging and local selection do not deploy anything.
+
+Run the relevant suites from the checkout:
+
+```powershell
+& $python -B -m unittest discover -s site/tests -v
+& $python -B -m unittest discover -s operator_tests -v
+& $python -B -m unittest discover -s release_tests -v
+& $python -B -m unittest discover -s prospective_tests -v
+& $python -B -m unittest discover -s cohort_v2_tests -v
+```
 
 ## Setup
 

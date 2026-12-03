@@ -11,7 +11,7 @@ from render import ORDER, render_match
 VERSION = "premonition-fc.prospective-preview.v1"
 ISSUED_VERSION = "premonition-fc.saved-preview-forecasts.v1"
 MODEL = "team_strength_poisson"
-STATUSES = ("scheduled", "postponed", "cancelled", "completed", "unresolved")
+STATUSES = ("scheduled", "postponed", "cancelled", "completed", "unresolved", "suspended")
 
 
 def utc_time(value):
