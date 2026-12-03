@@ -98,6 +98,13 @@ class ReleaseTests(unittest.TestCase):
         finally:
             if linked.name == "promotion.lock": os.rmdir(linked.parent)
             else: linked.unlink()
+        empty=self.root/"other-empty-file"
+        empty.write_bytes(b"")
+        hardlink=self.root/"hardlinked-lock"
+        os.link(empty,hardlink)
+        with self.assertRaises(ReleaseError):
+            with core.exclusive_lock(hardlink): pass
+        self.assertEqual(empty.read_bytes(),b"")
 
     def test_normal_cli_package_and_verify(self):
         output=self.root/"cli-package"

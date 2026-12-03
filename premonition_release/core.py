@@ -348,6 +348,8 @@ def verify_package(path, *, forbidden_values=()):
 def exclusive_lock(path):
     """The OS releases this lock after process failure; no stale lock deletion needed."""
     path = checked_path(path)
+    if path.exists() and path.stat().st_nlink != 1:
+        raise ReleaseError("Hard-linked promotion locks are prohibited")
     with open(path, "a+b") as stream:
         stream.seek(0, 2)
         if stream.tell() == 0:
