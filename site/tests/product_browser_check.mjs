@@ -68,7 +68,7 @@ try{
   await page.locator('[data-reset]').click();
   assert.equal(await page.locator('[data-filter-item]:visible').count(),rootCount);
   assert.equal(await page.locator(':focus').getAttribute('data-search'),'');
-  await page.locator('[data-status]').selectOption('completed');
+  await page.locator('select[data-status]').selectOption('completed');
   assert.equal(await page.locator('[data-filter-item]:visible:not([data-status="completed"])').count(),0);
   await page.locator('[data-reset]').click();
   record('team_status_empty_reset_and_unchanged_underlying_population',{fixtures:rootCount});
@@ -143,8 +143,8 @@ try{
   await layout(page);
   record('two_hundred_percent_zoom_equivalent_reflow',{physicalWidth:1280,cssWidth:640,limit:'CSS viewport equivalence; physical browser zoom and touch hardware not exercised'});
   await page.goto(new URL('archive.html',base).href,{waitUntil:'networkidle'});
-  if(await page.locator('[data-season] option').count()>2){
-    await page.locator('[data-season]').selectOption({index:1});
+  if(await page.locator('select[data-season] option').count()>2){
+    await page.locator('select[data-season]').selectOption({index:1});
     assert(await page.locator('[data-filter-item]:visible').count()>0);
     await page.locator('[data-reset]').click();
   }

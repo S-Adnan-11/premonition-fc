@@ -311,7 +311,7 @@ def page(title, body, active, css, js):
 <meta name="color-scheme" content="light"><title>{escape(title)} · Premonition</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{css}"><script src="{js}" defer></script></head>
 <body><a class="skip-link" href="#content">Skip to content</a>
-<header class="masthead"><div class="shell masthead-inner"><a class="wordmark" href="index.html" aria-label="Premonition home"><span class="brand-symbol" aria-hidden="true">p</span>premonition<span class="brand-stop">.</span></a><span class="masthead-note">Football, in probabilities.</span><nav aria-label="Main navigation">{nav}</nav></div></header>
+<header class="masthead"><div class="shell masthead-inner"><a class="wordmark" href="index.html"><span class="brand-symbol" aria-hidden="true">p</span>premonition<span class="brand-stop">.</span></a><span class="masthead-note">Football, in probabilities.</span><nav aria-label="Main navigation">{nav}</nav></div></header>
 <main id="content" tabindex="-1" class="shell">{body}</main>
 <footer class="footer shell"><div><a class="footer-wordmark" href="index.html">premonition.</a><p>An independent football prediction project.<br>Saved forecasts. Reviewed results. No live scores.</p></div><div><a href="method.html">Method, limitations &amp; credits</a><p>No affiliation with the league or its clubs.<br>Forecasts describe uncertainty. They don’t remove it.</p></div></footer></body></html>'''
 
@@ -350,7 +350,7 @@ def match_card(match, slate, logos):
 def slate_header(slate, logos):
     label = LABELS.get(slate["kind"], {"missed": "Missed window", "paused": "Issue paused", "upcoming": "Awaiting issue"}.get(slate["kind"]))
     count = f' · {len(slate["matches"])} matches' if slate["matches"] else ''
-    return f'<div class="competition">{logo("premier-league", slate["season"], logos, league=True)}<div><span class="overline">{escape(slate["competition"])} · {slate["season"]}</span><p>{range_label(slate["start"], slate["end"])}</p></div><a class="mode-label" href="{slate_route(slate)}" aria-label="Open full slate: {range_label(slate["start"],slate["end"])}">{label}{count}</a></div>'
+    return f'<div class="competition">{logo("premier-league", slate["season"], logos, league=True)}<div><span class="overline">{escape(slate["competition"])} · {slate["season"]}</span><p>{range_label(slate["start"], slate["end"])}</p></div><a class="mode-label" href="{slate_route(slate)}" aria-label="{label}{count}. Open full slate: {range_label(slate["start"],slate["end"])}">{label}{count}</a></div>'
 
 
 def window(slate, *, compact=False):
