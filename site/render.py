@@ -63,7 +63,8 @@ def render_match(match,*,preview=False,issued=False):
         result = f'<strong class="actual-score" data-actual-score>{score_label(actual)}</strong><span class="full-time">{final_label}</span>'
     else:
         state = {"scheduled":"Scheduled · Pending", "postponed":"Postponed · Pending",
-                 "cancelled":"Cancelled · Void", "unresolved":"Unresolved · Pending"}[match["status"]]
+                 "cancelled":"Cancelled · Void", "unresolved":"Unresolved · Pending",
+                 "suspended":"Suspended · Under review"}[match["status"]]
         result = f'<strong class="result-state" data-result-state>{state}</strong>'
     metadata = ""
     model_label = "Team-strength Poisson" if preview or issued else "Poisson model"

@@ -269,13 +269,24 @@ def main():
     source.add_argument("--archive",type=Path)
     source.add_argument("--preview",type=Path)
     source.add_argument("--issued",type=Path)
+    source.add_argument("--product",type=Path,help="Pinned publication configuration for the complete visitor site")
+    parser.add_argument("--product-sha256",help="Independent checkpoint checksum of the publication configuration")
+    parser.add_argument("--asset-use",choices=("public","private-review"),default="public")
     parser.add_argument("--record",type=Path,help="Original opening events export for genuine issuance")
     parser.add_argument("--record-sha256",help="Original export pin from an independently trusted checkpoint")
     parser.add_argument("--results",type=Path,help="Explicit reviewed factual snapshot history for genuine issuance")
     parser.add_argument("--output",type=Path,required=True)
     args = parser.parse_args()
     try:
-        result = build(args.issued or args.preview or args.archive or args.input,args.output,
+        if args.product:
+            if args.record or args.record_sha256 or args.results:
+                raise BuildError("Product sources belong in the pinned publication configuration")
+            from product import build_product
+            result = build_product(args.product,args.output,args.product_sha256,asset_use=args.asset_use)
+        else:
+            if args.product_sha256 or args.asset_use != "public":
+                raise BuildError("Product options require --product")
+            result = build(args.issued or args.preview or args.archive or args.input,args.output,
                        archive=args.archive is not None,preview=args.preview is not None,issued=args.issued is not None,
                        record_path=args.record,record_sha256=args.record_sha256,results_path=args.results)
     except (BuildError,KeyError,TypeError,ValueError,OSError) as exc:

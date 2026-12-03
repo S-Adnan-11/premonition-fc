@@ -1,6 +1,6 @@
 # Premonition static match website
 
-This is a script-free static match view built with Python's standard library. Choose exactly one source mode: `--input` for a single historical slate, `--archive` for a historical archive, `--preview` for a fictional upcoming/results snapshot, or `--issued` for a genuine opening issue snapshot. All four share output protections and the match renderer. The genuine adapter reuses canonical record hashing and club names from the source package; it never loads or runs a fitted model.
+This is a static match experience built with Python. The complete `--product` mode adds stable match/slate routes, archive, descriptive record, methodology and progressive team/status filters. Core predictions and native disclosures work without JavaScript. The four original snapshot modes remain available: `--input`, `--archive`, `--preview` and `--issued`. The genuine adapter reuses canonical record hashing and club names; it never loads or runs a fitted model.
 
 The builder reads a verified historical display input plus the adjoining `display_input.schema.json` and `proof_manifest.json`. It checks their checksums, schema, historical mode, fixture identities, probabilities, scoreline ranking, simulated date, actual scores and correctness marks before rendering.
 
@@ -15,7 +15,7 @@ python -B -m http.server 8765 --bind 127.0.0.1 --directory D:\football-review\re
 
 Open `http://127.0.0.1:8765/`. The built `index.html` also opens directly from disk. Stop the preview server with Ctrl+C.
 
-The output contains only `index.html`, `styles.css`, and an original geometric favicon. It includes no input JSON, manifests, raw snapshots, model files, provider assets, client JavaScript, analytics, remote fonts, or generated timestamps. Only attribution links leave the page; it loads no external resources.
+The single-slate snapshot output contains only `index.html`, `styles.css`, and an original geometric favicon. It includes no input JSON, manifests, raw snapshots, model files, provider assets, client JavaScript, analytics, remote fonts, or generated timestamps. Only attribution links leave the page; it loads no external resources. The complete product's explicit file inventory is described below.
 
 ## Build an archive
 
@@ -47,7 +47,7 @@ Each match uses a native disclosure with an accessible “View prediction” lab
 
 ## Checks
 
-The focused tests use fictional single slates and archive bundles and need no real dataset or third-party dependencies:
+The focused tests use fictional inputs and need no real dataset. Product and native-cohort checks use the project's locked Python environment:
 
 ```powershell
 python -B -m unittest discover -s site/tests -v
@@ -153,3 +153,53 @@ Corrections retain earlier files. Changing a completed/void score, played date o
 Source review must independently substantiate the exact canonical fixture, regulation-time final score/status and played date from the saved official content. Generic HTML parsing is not a substitute for that factual review. Build inputs and evidence stay private. Only allowlisted factual fields reach rendering; source URLs/content, hashes, reviewer notes, gaps and correction envelopes are omitted. The page shows the result snapshot as-of time, per-fixture review time, actual played dates, independent outcome/top-score marks, and preserves completed 0–0s. Rankings and marks always use the original unrounded forecast. No paired model comparison is generated.
 
 The fictional fixtures in `tests/results_fictional.py` exercise the contract, including attributed corrections and unresolved facts. Use the existing browser command with `--results` pointing to the same validated manifest to check every factual score and both marks against the original forecast, along with all existing disclosure, keyboard, link and narrow-layout checks.
+
+
+## Build the complete visitor experience
+
+The product mode uses the existing validators for each accepted source. A publication configuration groups those sources and any missed, paused or upcoming windows. Every path is relative to the configuration bundle, which stays outside Git. Pin the accepted configuration in an independent checkpoint; its checksum is an integrity anchor, not proof of external authenticity.
+
+```powershell
+python -B .\site\build.py --product D:\football-review\accepted\publication.json --product-sha256 <checkpoint-sha256> --output D:\football-review\candidate
+```
+
+The exact publication fields are:
+
+| Field | Contract |
+| --- | --- |
+| `schema_version` | `premonition-fc.publication.v1` |
+| `title`, `description` | Reviewed nonempty public text. Product branding remains Premonition. |
+| `sources` | Array of source references below; an empty array produces an honest no-forecast state. |
+| `windows` | Array of complete Tuesday-Monday windows below. |
+| `assets` | `null`, or `{ "file": "assets/logo-register.json", "sha256": "<accepted-register-pin>" }`. |
+
+Every source contains `kind` (`issued`, `cohort`, `replay`, `archive` or `preview`), `input`, `input_sha256` and `publication`. The input checksum binds the accepted file, so recomputing an adjoining proof after changing data does not silently change the product. Issued sources also require `record`, `record_sha256`, `results` and `results_sha256`. The original record pin must come from the trusted original checkpoint. Set both results fields to `null` when no separate factual history is accepted. Otherwise pin the accepted result-history manifest. Revisions require a new reviewed configuration and independent checkpoint, while the original forecast anchor stays unchanged.
+
+
+A `cohort` source reads a native v2 full `events.json` export. It contains exactly `kind`, `input`, `input_sha256`, `parent`, `parent_sha256`, `original`, `original_sha256` and `publication`. The parent is the independently pinned original v1 export. The original is a separately retained native v2 issuance checkpoint ending in an issue event; every issue in the latest export must already be in that checkpoint, and its exact prefix must remain unchanged. After a later complete issue, retain a new issuance checkpoint before building its display. Native rules, code/runtime, fit and factual-chain validators remain authoritative. Synthetic cohorts are labelled fictional and excluded from the genuine descriptive record. No public page exposes the paired reference forecasts or formal interim comparison.
+
+Set `publication` to `null` unless an actual first-publication receipt exists. A receipt reference has `file` and `sha256`; a source can instead provide a list of references when its fixtures first appeared at different times. References must cover the selected fixtures exactly once. Each match retains its own first-publication time; the receipt contains exactly `schema_version: "premonition-fc.publication-receipt.v1"`, `first_published_at_utc`, the complete `fixture_ids` and `public_url`. Future dates and publication before forecast issuance are rejected. An absent receipt is displayed honestly and is never replaced with local issue time.
+
+A window has `slate_id`, `season`, `start_date_london`, `end_date_london`, `state` (`paused`, `missed` or `upcoming`), a short public `reason` and `checked_at_utc`. Its dates must form a complete Tuesday-Monday bucket. No fixture-count assumption is made. A passed scheduled kickoff does not create a live match state.
+
+Product output contains `index.html`, `archive.html`, `record.html`, `method.html`, `404.html`, one `slate-<season>-<Tuesday>.html` per slate and one `match-<season>-<home>--<away>.html` per saved fixture. It also contains content-hashed CSS/JavaScript, a favicon, the self-hosted Barlow Condensed font and OFL license, and registered self-hosted logos. The returned `files` array is the complete public allowlist; no source JSON, raw feed, paired alternative forecast, ledger or operator page is emitted. CSS and JavaScript have no inline code or remote resource dependency. Serve the reviewed output through the release preview to exercise restrictive response headers.
+
+Team and status filters select already-rendered content. They do not change record totals. The descriptive record includes only genuine issued forecasts with separately accepted completed facts; replay/fictional data, pending, unresolved and void dispositions stay outside completed-score denominators. A reviewed 0-0 counts as a completed draw. Outcome and first-score marks use the original unrounded forecast independently. Season cohorts and actual reviewed date ranges remain labelled.
+
+### Club and competition artwork
+
+A logo register has `schema_version: "premonition-fc.logo-register.v1"` and an `assets` array. Every entry contains `id`, `kind` (`club` or `competition`), explicit `seasons`, relative `file`, `sha256`, HTTPS `source_url`, `asset_version`, `use_basis`, `attribution` and `approval` (`public` or `private_review`). Competition ID is `premier-league`; club IDs are canonical saved identities. Duplicate identity/season mappings fail.
+
+The builder checks file hashes, PNG/WebP dimensions and integrity, and an inert SVG vocabulary with no active elements, event handlers, external references or CSS. Proportions and original colors stay intact. Adjacent names remain readable when an image fails, with reserved neutral backplates and no invented crests or initials.
+
+The default public build rejects `private_review` artwork. `--asset-use private-review` permits an explicitly local review build; it does not establish publication rights. Missing mappings are returned in `missing_logos` and remain a release dependency. Source URLs and possession of files alone do not prove permission to publish a club or league mark.
+
+### Product browser verification
+
+Use the existing external Playwright/axe installation and a loopback release preview:
+
+```powershell
+node .\site\tests\product_browser_check.mjs --url http://127.0.0.1:8765/ --site D:\football-review\package\public --playwright-module D:\football-tools\browser\node_modules\playwright --axe-script D:\football-tools\browser\node_modules\axe-core\axe.min.js --browser-root D:\football-tools\browsers --output D:\football-review\browser-evidence --configuration D:\football-review\accepted\publication.json
+```
+
+The harness checks real response headers, every packaged HTML route, original selected values and timestamps, filters/reset, native keyboard disclosures, no-script content, failed logos, and responsive layouts at 320/390/768/1440 pixels. It saves default/expanded screenshots and axe results for inspection. Its 200% reflow check uses CSS-viewport equivalence. Physical browser zoom, a physical touch device, screen readers and other browser engines still require their own manual verification; this is not accessibility certification.
