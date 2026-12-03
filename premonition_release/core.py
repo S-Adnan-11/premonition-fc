@@ -381,9 +381,9 @@ def promote(package_path, releases, name):
     source = checked_path(package_path)
     manifest = verify_package(source)
     root = checked_path(releases, outside_git=True)
+    if root == source or root.is_relative_to(source):
+        raise ReleaseError("Selected releases must be outside the source package")
     root.mkdir(parents=True, exist_ok=True)
-    if source.is_relative_to(root):
-        raise ReleaseError("Promotion source must be outside selected releases")
     with exclusive_lock(root/"promotion.lock"):
         target = checked_path(root/name, fresh=True, outside_git=True)
         # A failed copy/validation cannot affect the current pointer.

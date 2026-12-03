@@ -59,11 +59,11 @@ def preview_server(package, port=8765):
                 self.wfile.write(data)
 
         def send_error(self, code, message=None, explain=None):
-            body = b"Preview request unavailable.\n"
+            body, mime = files["404.html"] if code == 404 and "404.html" in files else (b"Preview request unavailable.\n", "text/plain")
             self.send_response(code)
             for key, value in HEADERS.items():
                 self.send_header(key, value)
-            self.send_header("Content-Type", "text/plain; charset=utf-8")
+            self.send_header("Content-Type", mime + "; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
             self.send_header("Cache-Control", "no-store")
             self.end_headers()

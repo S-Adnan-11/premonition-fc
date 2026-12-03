@@ -226,6 +226,11 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(second["previous_version"],first["version"])
         self.assertTrue((releases/"first/public/index.html").exists())
         with self.assertRaises(ReleaseError): promote(source,releases,"second")
+        rollback=promote(releases/"first",releases,"rollback-first")
+        self.assertEqual(rollback["previous_version"],"second")
+        self.assertEqual(tree(releases/"first"),tree(releases/"rollback-first"))
+        with self.assertRaises(ReleaseError): promote(source,source/"nested-releases","recursive")
+        self.assertFalse((source/"nested-releases").exists())
 
     def test_process_lock_blocks_overlap_and_recovers_after_crash(self):
         source=self.make()
@@ -242,6 +247,7 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(promote(source,releases,"after-crash")["version"],"after-crash")
 
     def test_loopback_headers_manifest_and_private_requests(self):
+        self.write("404.html",HTML.replace("Saved predictions","Find a saved match"))
         source=self.make()
         server=preview_server(source,0)
         thread=threading.Thread(target=server.serve_forever,daemon=True)
@@ -265,6 +271,12 @@ class ReleaseTests(unittest.TestCase):
                 self.assertEqual(request(path)[0],404,path)
             self.assertEqual(request("/",host="attacker.test")[0],403)
             self.assertNotIn(str(source).encode(),request("/missing")[2])
+            missing_status,missing_headers,missing_body=request("/missing-match.html")
+            self.assertEqual(missing_status,404)
+            self.assertIn(b"Find a saved match",missing_body)
+            self.assertTrue(missing_headers["Content-Type"].startswith("text/html"))
+            self.assertEqual(missing_headers["Content-Security-Policy"],core.CSP)
+            self.assertEqual(request("/missing-match.html",method="HEAD")[2],b"")
         finally:
             server.shutdown()
             server.server_close()
