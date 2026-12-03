@@ -121,7 +121,8 @@ def task_xml(root, output):
     boundary = stamp(instant(config['not_before_utc']))
     args = subprocess.list2cmdline(['-B','-m','premonition_operator','--workspace',str(root),'tick'])
     source = Path(__file__).resolve().parent.parent
-    content = f'''<?xml version="1.0" encoding="UTF-8"?>
+    # No encoding declaration: the file is UTF-8 while COM XmlText receives Unicode.
+    content = f'''<?xml version="1.0"?>
 <Task version="1.4" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
   <RegistrationInfo><Description>Premonition bounded local worker. Disabled template; configure a trigger and scoped authority before registration.</Description></RegistrationInfo>
   <Triggers><TimeTrigger><StartBoundary>{escape(boundary)}</StartBoundary><Enabled>true</Enabled></TimeTrigger><LogonTrigger><Enabled>true</Enabled></LogonTrigger></Triggers>

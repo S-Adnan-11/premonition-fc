@@ -178,6 +178,28 @@ class OperatorTests(unittest.TestCase):
         self.assertIn('<Enabled>false</Enabled>',text); self.assertIn('InteractiveToken',text)
         self.assertIn('<TimeTrigger>',text); self.assertIn('<LogonTrigger>',text)
         self.assertEqual(self.sends,[])
+        if os.name == 'nt':
+            script = r"""
+$ErrorActionPreference = 'Stop'
+$service = New-Object -ComObject 'Schedule.Service'
+$service.Connect()
+$definition = $service.NewTask(0)
+try {
+    $definition.XmlText = [IO.File]::ReadAllText($env:PREMONITION_OPERATOR_TEST_XML)
+    if ($definition.Settings.Enabled -or $definition.Principal.LogonType -ne 3 -or $definition.Principal.RunLevel -ne 0 -or $definition.Triggers.Count -ne 2) { throw 'Unexpected task definition fields' }
+    if ($definition.Triggers.Item(1).StartBoundary -ne '2026-12-03T12:00:00+00:00' -or $definition.Triggers.Item(2).Type -ne 9) { throw 'Unexpected time/logon trigger' }
+    if (-not $definition.Settings.DisallowStartIfOnBatteries -or -not $definition.Settings.StopIfGoingOnBatteries -or $definition.Settings.MultipleInstances -ne 2) { throw 'Unexpected power/concurrency settings' }
+    '{"parsed":true,"registered":false,"enabled":false}'
+} finally {
+    [void][Runtime.InteropServices.Marshal]::FinalReleaseComObject($definition)
+    [void][Runtime.InteropServices.Marshal]::FinalReleaseComObject($service)
+}
+"""
+            result=subprocess.run(['powershell.exe','-NoProfile','-NonInteractive','-Command',script],
+                env=dict(os.environ,PREMONITION_OPERATOR_TEST_XML=str(self.root/'task.xml')),
+                capture_output=True,text=True,check=False)
+            self.assertEqual(result.returncode,0,result.stderr)
+            self.assertEqual(json.loads(result.stdout),{'parsed':True,'registered':False,'enabled':False})
 
     def test_scheduler_due_once_and_overlap_are_durable(self):
         config=self.config(); scheduler.configure(self.workspace,config,enable=True,at=AT)
